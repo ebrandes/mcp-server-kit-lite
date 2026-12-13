@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server Kit — Production-Ready TypeScript Starter for Model Context Protocol</title>
+<meta name="description" content="Skip 2–3 weeks of MCP plumbing. Auth, 4 real tools, logging, tests, Docker + Railway deploy — the groundwork custom builds charge $3,000 for, as a template you own. From $149.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="MCP Server Kit — Production-Ready TypeScript Starter">
+<meta property="og:description" content="Auth, 4 real tools, structured logging, tests, and deploy configs — the groundwork a custom build charges $3,000 for, packaged once and yours forever.">
+<meta property="og:image" content="cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#101826; --panel:#0d1117; --panel2:#161b22;
+    --ink:#e6edf3; --muted:#94a3b8; --line:#30363d;
+    --accent:#58a6ff; --accent-ink:#0b0f14; --green:#3fb950; --orange:#ffa657;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent)}
+  header.hero{padding:84px 0 30px;text-align:left}
+  .badge{display:inline-block;color:var(--accent);border:1px solid var(--accent);border-radius:999px;
+    padding:4px 14px;font-size:13px;font-weight:600;letter-spacing:.06em}
+  h1{font-size:52px;line-height:1.08;margin:22px 0 16px;letter-spacing:-.01em}
+  h2{font-size:32px;line-height:1.2;margin:0 0 14px}
+  h3{font-size:20px;margin:0 0 8px}
+  .sub{font-size:21px;color:var(--muted);max-width:760px;margin:0 0 28px}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;
+    padding:15px 30px;border-radius:10px;text-decoration:none;font-size:18px}
+  .cta:hover{filter:brightness(1.1)}
+  .cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:12px}
+  .proof-line{color:var(--muted);font-size:14px;margin-top:18px}
+  .cover{width:100%;border:1px solid var(--line);border-radius:14px;margin:36px 0 8px;display:block}
+  section{padding:52px 0;border-top:1px solid #1c2534}
+  .pain-list{columns:2;column-gap:36px;color:var(--muted);padding-left:20px}
+  .pain-list li{margin-bottom:10px;break-inside:avoid}
+  .big{font-size:21px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card p{color:var(--muted);margin:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:var(--panel2);padding:1px 6px;border-radius:6px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1c2534;font-size:15px}
+  th{background:var(--panel2)}
+  td.c,th.c{text-align:center}
+  .price{font-size:17px}
+  .guarantee{background:var(--panel);border:1px solid var(--green);border-radius:12px;padding:24px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:8px 0 2px}
+  .final{text-align:center;padding:64px 0}
+  footer{border-top:1px solid #1c2534;padding:26px 0 40px;color:var(--muted);font-size:14px}
+  @media (max-width:720px){ h1{font-size:38px} .grid{grid-template-columns:1fr} .pain-list{columns:1}
+    .cta.ghost{margin-left:0;margin-top:12px} }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "MCP Server Kit — Production-Ready TypeScript Starter",
+  "description": "A production-ready TypeScript starter for the Model Context Protocol: API-key auth, four real example tools, structured logging, tests, Docker and Railway deploy configs.",
+  "brand": { "@type": "Brand", "name": "MCP Server Kit" },
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "149",
+    "highPrice": "499",
+    "priceCurrency": "USD",
+    "offerCount": "3",
+    "url": "https://682685532666.gumroad.com/l/mcp-server-kit"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Do I own the code?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. One payment, deploy anywhere, modify freely within your license tier. Only reselling the kit itself as a template is off-limits." } },
+    { "@type": "Question", "name": "Which MCP clients work with it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Anything speaking MCP over Streamable HTTP or stdio — Claude Desktop, Claude Code, SDK-based custom clients." } },
+    { "@type": "Question", "name": "I'm not an MCP expert. Is this for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If you write TypeScript and can run npm install, yes. The guides assume a developer, not an MCP specialist — becoming one is the side effect." } },
+    { "@type": "Question", "name": "Will it go stale when the SDK updates?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The SDK version is pinned, and v1.x updates are included in every tier." } },
+    { "@type": "Question", "name": "Do you offer support calls?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Never. Async email/form only — and the docs are built so you won't need it." } }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">MODEL CONTEXT PROTOCOL · TYPESCRIPT · SDK v2</span>
+    <h1>Ship your MCP server this week — not next month.</h1>
+    <p class="sub">The production-ready TypeScript starter for the Model Context Protocol. Auth, four
+      real tools, structured logging, tests, and deploy configs — the groundwork a custom build
+      charges $3,000 for, packaged once and yours forever.</p>
+    <a class="cta" href="https://682685532666.gumroad.com/l/mcp-server-kit">Get the kit — from $149</a>
+    <a class="cta ghost" href="https://github.com/ebrandes/mcp-server-kit-lite">Try the free Lite edition</a>
+    <p class="proof-line">Built on the official MCP TypeScript SDK (v2) · Strict TypeScript · Tested end-to-end</p>
+    <img class="cover" src="cover.png" alt="MCP Server Kit — real terminal output: tools/list and a db_query call against the sample database" width="2000" height="1250">
+  </header>
+
+  <section>
+    <h2>Every MCP project starts with the same 2–3 weeks of plumbing</h2>
+    <p class="big" style="color:var(--muted)">Before your AI assistant can do one useful thing, someone has to build:</p>
+    <ul class="pain-list">
+      <li>Transport setup (HTTP + stdio) that doesn't break the protocol stream</li>
+      <li>Authentication that isn't an afterthought</li>
+      <li>Tool schemas, validation, and error handling that don't leak stack traces</li>
+      <li>Logging you can actually debug with</li>
+      <li>A deployment that runs somewhere real</li>
+    </ul>
+    <p class="big">None of it is your product. All of it is on your critical path. And if you hire it out, the market has already priced it…</p>
+  </section>
+
+  <section>
+    <h2>The market pays $3,000 for this groundwork. Once.</h2>
+    <p class="big" style="color:var(--muted)">In December 2026, a single fixed-price job on Upwork paid <strong style="color:var(--ink)">$3,000</strong>
+      for one custom MCP server — architecture, server, integration, and deployment billed as separate milestones.
+      Agencies and freelancers are winning these jobs right now, and every one of them starts from zero.</p>
+    <p class="big"><strong>The MCP Server Kit is starting at 80%.</strong> Clone it, configure it, and spend your time
+      on the 20% that's actually your product — your tools, your data, your business logic.</p>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>A real server, not a demo</h3>
+        <p>Streamable HTTP for hosted deploys, stdio for local clients, one env var to switch.
+           A tool registry where adding a tool means one file and one line.</p>
+      </div>
+      <div class="card">
+        <h3>Secure by default</h3>
+        <p>API-key auth with constant-time comparison. Read-only SQL enforcement (SELECT/WITH only — writes are
+           rejected, not discouraged). Host allowlists on every outbound call. A jailed data directory for file
+           tools. Secrets only from env, never from tool arguments.</p>
+      </div>
+      <div class="card">
+        <h3>Four tools you'll actually reuse</h3>
+        <p><code>db_query</code> (SQLite/Postgres, read-only) · <code>http_request</code> (your REST API) ·
+           <code>send_webhook</code> (HMAC-signed) · <code>process_csv</code> (select/filter/aggregate).
+           Each one is also a worked example of the pattern, with its own tests.</p>
+      </div>
+      <div class="card">
+        <h3>Tested like it matters</h3>
+        <p>Unit tests for the guards and parsers. Integration tests that boot the real server and call every tool
+           through the official SDK client — 486 tests. If <code>npm test</code> is green, it works — on your
+           machine, not just in our screenshots.</p>
+      </div>
+      <div class="card">
+        <h3>Deploy anywhere</h3>
+        <p>Multi-stage Docker image (non-root), docker-compose, Railway config, and a plain-English deploy
+           guide for Fly, Render, or a $5 VPS.</p>
+      </div>
+      <div class="card">
+        <h3>Docs that respect your time</h3>
+        <p>A 10-minute quickstart. A step-by-step setup guide covering Claude Desktop and Claude Code.
+           An Adding-Tools recipe. Architecture notes that explain <em>why</em>, not just <em>what</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tiers</h2>
+    <table>
+      <tr><th></th><th class="c price">Starter $149</th><th class="c price">Pro $299</th><th class="c price">Team $499</th></tr>
+      <tr><td>Core server + 4 tools + API-key auth</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Docker / Railway / deploy guides</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Full test suite + all docs</td><td class="c">✅</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>OAuth 2.1 module (JWKS)</td><td class="c">—</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Rate limiting + audit log</td><td class="c">—</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Extra tools: SMTP email, JSON store</td><td class="c">—</td><td class="c">✅</td><td class="c">✅</td></tr>
+      <tr><td>Projects covered</td><td class="c">1</td><td class="c">5</td><td class="c">Unlimited (1 company)</td></tr>
+      <tr><td>Support</td><td class="c">Docs</td><td class="c">Async email, 48h</td><td class="c">Priority + 1 written config review</td></tr>
+      <tr><td>Updates</td><td class="c">v1.x</td><td class="c">v1.x + niche-pack discounts</td><td class="c">v1.x + first niche pack included</td></tr>
+    </table>
+    <p style="color:var(--muted)">Start with the tier that matches your next project — upgrade by paying the difference, any time.</p>
+    <p>Not sure yet? The <a href="https://github.com/ebrandes/mcp-server-kit-lite">free Lite edition</a> is one real
+       tool from this exact codebase — clone it and judge the workmanship yourself.</p>
+  </section>
+
+  <section>
+    <div class="guarantee">
+      <h2 style="margin-top:0">14 days, money back.</h2>
+      <p class="big" style="color:var(--muted);margin:0">If the kit doesn't run in your environment and we can't fix it with you
+        asynchronously, we refund you in full. You risk an afternoon of setup, not $149.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Do I own the code?</summary>
+      <p>Yes. One payment, deploy anywhere, modify freely within your license tier. Only reselling the kit itself as a template is off-limits.</p></details>
+    <details><summary>Which clients work?</summary>
+      <p>Anything speaking MCP over Streamable HTTP or stdio — Claude Desktop, Claude Code, SDK-based custom clients.</p></details>
+    <details><summary>I'm not an MCP expert. Is this for me?</summary>
+      <p>If you write TypeScript and can run <code>npm install</code>, yes. The guides assume a developer, not an MCP specialist — becoming one is the side effect.</p></details>
+    <details><summary>Will it go stale when the SDK updates?</summary>
+      <p>The SDK version is pinned, and v1.x updates are included in every tier.</p></details>
+    <details><summary>Support calls?</summary>
+      <p>Never. Async email/form only — and the docs are built so you won't need it.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Your next MCP project starts at 80%.</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">The next $3,000 MCP job is already posted somewhere.
+      The only question is whether you start from a blank repo or from a tested foundation.</p>
+    <a class="cta" href="https://682685532666.gumroad.com/l/mcp-server-kit">Get the MCP Server Kit</a>
+  </section>
+
+  <footer>
+    MCP Server Kit · Built on the official MCP TypeScript SDK (v2) ·
+    <a href="https://github.com/ebrandes/mcp-server-kit-lite">Free Lite edition on GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>

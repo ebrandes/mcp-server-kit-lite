@@ -1,0 +1,21 @@
+order_id,customer,region,product,quantity,amount,status
+1001,Acme Corp,North,Widget,10,250.00,shipped
+1002,Globex,South,Gadget,5,175.50,pending
+1003,Initech,East,Widget,3,75.00,shipped
+1004,Umbrella Co,West,Gizmo,8,320.00,cancelled
+1005,"Stark, Wayne & Partners",North,Gadget,12,421.20,shipped
+1006,Hooli,East,Gizmo,2,80.00,pending
+1007,Acme Corp,South,Widget,7,175.00,shipped
+1008,Soylent,West,Widget,4,100.00,shipped
+1009,Globex,North,Gizmo,6,240.00,pending
+1010,Initech,South,Gadget,9,315.90,shipped
+1011,Vandelay Industries,East,Widget,15,375.00,shipped
+1012,Hooli,West,Gadget,1,35.10,cancelled
+1013,Acme Corp,East,Gizmo,5,200.00,shipped
+1014,Soylent,North,Widget,2,50.00,pending
+1015,Umbrella Co,South,Gizmo,3,120.00,shipped
+1016,"Stark, Wayne & Partners",West,Widget,20,500.00,shipped
+1017,Globex,East,Gadget,4,140.40,shipped
+1018,Vandelay Industries,North,Gizmo,7,280.00,cancelled
+1019,Initech,West,Gadget,6,210.60,pending
+1020,Hooli,South,Widget,11,275.00,shipped
