@@ -115,3 +115,5 @@ yourself instead of trusting a sales page.
 
 Lite is MIT (see `LICENSE`). The full kit is a commercial product with per-tier
 project licenses; see the Gumroad page for terms.
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/ebrandes-mcp-server-kit-lite-qtxh2q?v=9b4bd4867fd45d93eb471d867643d72c)](https://m8ven.ai/mcp/ebrandes-mcp-server-kit-lite-qtxh2q?s=readme)
