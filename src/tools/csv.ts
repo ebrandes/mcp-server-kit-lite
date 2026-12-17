@@ -128,7 +128,7 @@ export const processCsv = defineTool({
     'Reads a CSV file from the server data directory (first row = column names) and returns its rows as JSON. ' +
     'Optionally keeps only some columns, filters rows, or groups them with a count or sum.',
   inputSchema,
-  annotations: { readOnlyHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   isEnabled(config) {
     const isDir = statSync(config.csv.dataDir, { throwIfNoEntry: false })?.isDirectory() === true;
     return isDir ? true : `DATA_DIR "${config.csv.dataDir}" is not a directory`;
